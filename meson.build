@@ -2,7 +2,7 @@ project('mpris-scrobbler', 'c',
         default_options : [
             'c_std=c11',
             'buildtype=debug',
-            'warning_level=everything',
+            'warning_level=3',
             'unity=on',
         ],
         license : 'MIT')

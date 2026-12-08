@@ -123,6 +123,8 @@ static void scrobbler_connections_clean(struct scrobble_connections*, const bool
  */
 static void timer_cb(int fd, short kind, void *data)
 {
+    UNUSED(kind);
+
     assert(data);
 
     struct scrobbler *s = data;
@@ -360,6 +362,8 @@ _err_exit:
 static char tbuff[8192];
 static int curl_debug(CURL *handle, curl_infotype type, char *data, size_t size, void *userp)
 {
+    UNUSED(userp);
+
     memset(tbuff, 0, 8192);
 
     const char *act;

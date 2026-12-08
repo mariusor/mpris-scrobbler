@@ -32,6 +32,8 @@ enum log_levels _log_level;
 #define get_zero_string(len) grrrs_new(len + 1)
 #define string_free(s) grrrs_free(s)
 
+#define UNUSED(x) (void)(x)
+
 #define timeval_to_seconds(T) (double)((T).tv_sec) + (double)((T).tv_usec)/(double)1000000.0f
 
 #define LOG_ERROR_LABEL "ERROR"

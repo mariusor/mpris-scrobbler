@@ -91,6 +91,9 @@ void events_init(struct events *ev, struct state *s)
 
 static void send_now_playing(evutil_socket_t fd, short event, void *data)
 {
+    UNUSED(fd);
+    UNUSED(event);
+
     assert(data);
     struct event_payload *state = data;
 
@@ -169,6 +172,9 @@ static bool add_event_now_playing(struct mpris_player *player, const struct scro
 
 static void queue(evutil_socket_t fd, short event, void *data)
 {
+    UNUSED(fd);
+    UNUSED(event);
+
     assert (data);
     struct event_payload *state = data;
 
