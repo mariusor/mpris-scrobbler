@@ -94,11 +94,11 @@ If the command above didn't start the service, you can do it manually:
 
     $ systemctl --user start mpris-scrobbler.service
 
-It can submit the tracks being played to the [last.fm](https://last.fm) and [libre.fm](https://libre.fm) services, and to [listenbrainz.org](https://listenbrainz.org/).
+It can submit the tracks being played to the [last.fm](https://last.fm) and [libre.fm](https://libre.fm) services, and to [listenbrainz.org](https://listenbrainz.org/) and [sonosphere.fm](https://sonosphere.fm/).
 
-At first nothing will get submitted as you need to enable one or more of the available services and also generate a valid API session for your account.
+At first nothing will get submitted as you need to enable one or more of the available services and also generate valid credentials for your account.
 
-The valid services that mpris-scrobbler knows are: `librefm`, `lastfm` and `listenbrainz`.
+The valid services that mpris-scrobbler knows are: `librefm`, `lastfm`, `listenbrainz` and `sonosphere`.
 
 ### Enabling a service
 
@@ -124,6 +124,18 @@ Then you call the following command and type or paste the token, then press Ente
     Token for listenbrainz.org:
 
 
+##### Sonosphere
+
+Sonosphere uses a ListenBrainz token created from its [applications page](https://sonosphere.fm/settings/applications).
+The token is only shown once. After creating it, add it with the signon binary and paste it when prompted:
+
+    $ mpris-scrobbler-signon token sonosphere
+    Token for sonosphere.fm:
+
+This uses Sonosphere's ListenBrainz-compatible API, so it doesn't need an API key or secret.
+It can be enabled at the same time as the `listenbrainz` service.
+
+
 ##### Audioscrobbler compatible
 
 Libre.fm and Last.fm are using the same API for authentication and currently this is the mechanism:
@@ -142,9 +154,9 @@ After granting permission to the application from the browser, you execute the s
 
 The daemon loads the new generated credentials automatically and you don't need to do it manually.
 
-The authentication for the libre.fm and listenbrainz.org services supports custom URLs that can be passed to the signon binary using the `--url` argument.
+The authentication for the libre.fm, listenbrainz.org and sonosphere.fm services supports custom URLs that can be passed to the signon binary using the `--url` argument.
 
-    $ mpris-scrobbler-signon --url http://127.0.0.1:8080 token [listenbrainz|librefm]
+    $ mpris-scrobbler-signon --url http://127.0.0.1:8080 token [listenbrainz|librefm|sonosphere]
 
 For the moment we don't support multiple entries for the same API. Ex, have a local instance for the ListenBrainz API and use the official one at the same time.
 
@@ -152,7 +164,7 @@ For the moment we don't support multiple entries for the same API. Ex, have a lo
 
 If `mpris-scrobbler` does not seem to be working after following all usage instructions, confirm that `~/.local/share/mpris-scrobbler/credentials` contains:
 
-    [yourservice]             ;; where yourservice is lastfm, librefm or listenbrainz
+    [yourservice]             ;; where yourservice is lastfm, librefm, listenbrainz or sonosphere
 	enabled = true            ;; set via $ mpris-scrobbler-signon enable <service>
 	username = {USERNAME}     ;; set via $ mpris-scrobbler-signon session <service> - only available for lastfm/librefm
 	token = {TOKEN}           ;; set via $ mpris-scrobbler-signon token <service>

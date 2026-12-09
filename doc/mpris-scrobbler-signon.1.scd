@@ -42,6 +42,12 @@ The credentials are stored in the *mpris-scrobbler-credentials*(5) file.
 
 3.  *lastfm*: last.fm[3]
 
+4.  *sonosphere*: sonosphere.fm[4]
+
+The *listenbrainz* and *sonosphere* services use user tokens instead of an
+authentication session. For these services only the *token* command is needed;
+the *session* command is ignored.
+
 # OPTIONS
 
 *-h*, *--help*
@@ -64,7 +70,8 @@ The credentials are stored in the *mpris-scrobbler-credentials*(5) file.
 *-u*, *--url=*
 	Use to a custom URL to connect to the SERVICE. 
 
-	This option is valid only when using the *libre.fm* or *listenbrainz.org* services which provide the code to create a local instance of the service.
+	This option is valid only for services that support custom end-points:
+	*libre.fm*, *listenbrainz.org* and *sonosphere.fm*.
 
 # NOTES
 
@@ -76,6 +83,9 @@ The credentials are stored in the *mpris-scrobbler-credentials*(5) file.
 
 3.  *last.fm*
 	https://last.fm
+
+4.  *sonosphere.fm*
+	https://sonosphere.fm
 
 # SEE ALSO
 
