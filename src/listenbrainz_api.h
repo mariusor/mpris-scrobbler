@@ -43,12 +43,15 @@
 #define LISTENBRAINZ_API_BASE_URL       "api.listenbrainz.org"
 #define LISTENBRAINZ_API_VERSION        "1"
 
+#define SONOSPHERE_API_BASE_URL         "sonosphere.fm"
+#define SONOSPHERE_API_VERSION          "1"
+
 #define API_ENDPOINT_SUBMIT_LISTEN      "submit-listens"
 
 static bool listenbrainz_valid_credentials(const struct api_credentials *auth)
 {
     if (NULL == auth) { return false; }
-    if (auth->end_point != api_listenbrainz) { return false; }
+    if (auth->end_point != api_listenbrainz && auth->end_point != api_sonosphere) { return false; }
 
     return true;
 }

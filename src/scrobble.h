@@ -368,6 +368,7 @@ static bool now_playing_is_valid(const struct scrobble *m, const struct api_cred
 
     switch (cur->end_point) {
         case api_listenbrainz:
+        case api_sonosphere:
             return listenbrainz_now_playing_is_valid(m);
         case api_librefm:
         case api_lastfm:

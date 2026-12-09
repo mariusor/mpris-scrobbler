@@ -208,6 +208,7 @@ static bool scrobble_is_valid(const struct scrobble *m, const struct api_credent
 
     switch (cur->end_point) {
         case api_listenbrainz:
+        case api_sonosphere:
             return listenbrainz_scrobble_is_valid(m);
         case api_librefm:
         case api_lastfm:

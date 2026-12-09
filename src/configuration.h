@@ -50,6 +50,7 @@
 #define SERVICE_LABEL_LASTFM        "lastfm"
 #define SERVICE_LABEL_LIBREFM       "librefm"
 #define SERVICE_LABEL_LISTENBRAINZ  "listenbrainz"
+#define SERVICE_LABEL_SONOSPHERE    "sonosphere"
 #define CONFIG_KEY_IGNORE           "ignore"
 
 static const char *get_api_type_group(enum api_type end_point)
@@ -64,6 +65,9 @@ static const char *get_api_type_group(enum api_type end_point)
             break;
         case(api_listenbrainz):
             api_label = "listenbrainz";
+            break;
+        case(api_sonosphere):
+            api_label = "sonosphere";
             break;
         case(api_unknown):
         default:
@@ -279,6 +283,8 @@ static bool load_credentials_from_ini_group (struct ini_group *group, struct api
         (credentials)->end_point = api_librefm;
     } else if (strncmp(group->name->data, SERVICE_LABEL_LISTENBRAINZ, strlen(SERVICE_LABEL_LISTENBRAINZ)) == 0) {
         (credentials)->end_point = api_listenbrainz;
+    } else if (strncmp(group->name->data, SERVICE_LABEL_SONOSPHERE, strlen(SERVICE_LABEL_SONOSPHERE)) == 0) {
+        (credentials)->end_point = api_sonosphere;
     }
     assert(group->values);
 
@@ -325,6 +331,7 @@ static bool load_credentials_from_ini_group (struct ini_group *group, struct api
         switch ((credentials)->end_point) {
         case api_librefm:
         case api_listenbrainz:
+        case api_sonosphere:
             if (strncmp(key->data, CONFIG_KEY_URL, strlen(CONFIG_KEY_URL)) == 0) {
                 strncpy((char*)(credentials)->url, value->data, value->len + 1);
             }
@@ -468,17 +475,23 @@ static void load_credentials (struct configuration *config)
     const size_t count = config->credentials_count;
     for(size_t i = 0; i < count; i++) {
         struct api_credentials *cur = &config->credentials[i];
-        const char *api_key = api_get_application_key(cur->end_point);
-        memcpy(cur->api_key, api_key, min(MAX_SECRET_LENGTH, strlen(api_key)));
-        const char *api_secret = api_get_application_secret(cur->end_point);
-        memcpy(cur->secret, api_secret, min(MAX_SECRET_LENGTH, strlen(api_secret)));
-        if (strlen(cur->api_key) == 0) {
-            _warn("scrobbler::invalid_service[%s]: missing API key", get_api_type_label(cur->end_point));
-            cur->enabled = false;
-        }
-        if (strlen(cur->secret) == 0) {
-            _warn("scrobbler::invalid_service[%s]: missing API secret key", get_api_type_label(cur->end_point));
-            cur->enabled = false;
+        if (!api_uses_token_authentication(cur->end_point)) {
+            const char *api_key = api_get_application_key(cur->end_point);
+            if (NULL != api_key) {
+                memcpy(cur->api_key, api_key, min(MAX_SECRET_LENGTH, strlen(api_key)));
+            }
+            const char *api_secret = api_get_application_secret(cur->end_point);
+            if (NULL != api_secret) {
+                memcpy(cur->secret, api_secret, min(MAX_SECRET_LENGTH, strlen(api_secret)));
+            }
+            if (strlen(cur->api_key) == 0) {
+                _warn("scrobbler::invalid_service[%s]: missing API key", get_api_type_label(cur->end_point));
+                cur->enabled = false;
+            }
+            if (strlen(cur->secret) == 0) {
+                _warn("scrobbler::invalid_service[%s]: missing API secret key", get_api_type_label(cur->end_point));
+                cur->enabled = false;
+            }
         }
     }
 }
