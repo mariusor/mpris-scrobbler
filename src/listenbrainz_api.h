@@ -296,10 +296,10 @@ static bool listenbrainz_json_document_is_error(const char *buffer, const size_t
     }
     json_object_object_get_ex(root, API_CODE_NODE_NAME, &code_object);
     json_object_object_get_ex(root, API_ERROR_NODE_NAME, &err_object);
-    if (NULL == code_object || !json_object_is_type(code_object, json_type_string)) {
+    if (NULL == code_object || !json_object_is_type(code_object, json_type_int)) {
         goto _exit;
     }
-    if (NULL == err_object || !json_object_is_type(err_object, json_type_int)) {
+    if (NULL == err_object || !json_object_is_type(err_object, json_type_string)) {
         goto _exit;
     }
     result = true;
