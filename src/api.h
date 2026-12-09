@@ -240,6 +240,18 @@ static size_t endpoint_get_host(char *result, const enum api_type type, const en
                         host = "";
                 }
                 break;
+            case api_sonosphere:
+                switch (endpoint_type) {
+                    case scrobble_endpoint:
+                        host = SONOSPHERE_API_BASE_URL;
+                        host_len = strlen(SONOSPHERE_API_BASE_URL);
+                        break;
+                    case authorization_endpoint:
+                    case unknown_endpoint:
+                    default:
+                        host = "";
+                }
+                break;
             case api_unknown:
             default:
                 return 0;
@@ -376,6 +388,18 @@ static size_t endpoint_get_path(char *result, const enum api_type type, const en
                     path = "/" LISTENBRAINZ_API_VERSION "/" API_ENDPOINT_SUBMIT_LISTEN;
                     path_len = 17;
                     break;
+                case unknown_endpoint:
+                default:
+                    path = "";
+            }
+            break;
+        case api_sonosphere:
+            switch (endpoint_type) {
+                case scrobble_endpoint:
+                    path = "/" SONOSPHERE_API_VERSION "/" API_ENDPOINT_SUBMIT_LISTEN;
+                    path_len = 17;
+                    break;
+                case authorization_endpoint:
                 case unknown_endpoint:
                 default:
                     path = "";
@@ -540,6 +564,20 @@ static bool credentials_valid(const struct api_credentials *c)
     return listenbrainz_valid_credentials(c) || audioscrobbler_valid_credentials(c);
 }
 
+static bool api_uses_token_authentication(const enum api_type type)
+{
+    switch (type) {
+        case api_listenbrainz:
+        case api_sonosphere:
+            return true;
+        case api_lastfm:
+        case api_librefm:
+        case api_unknown:
+        default:
+            return false;
+    }
+}
+
 static const char *api_get_application_secret(const enum api_type type)
 {
     switch (type) {
@@ -622,6 +660,7 @@ static void api_build_request_get_token(struct scrobbler_connection *conn)
     const struct api_credentials auth = conn->credentials;
     switch (auth.end_point) {
         case api_listenbrainz:
+        case api_sonosphere:
             break;
         case api_lastfm:
         case api_librefm:
@@ -639,6 +678,7 @@ static void api_build_request_get_session(struct scrobbler_connection *conn)
     const struct api_credentials auth = conn->credentials;
     switch (auth.end_point) {
         case api_listenbrainz:
+        case api_sonosphere:
             break;
         case api_lastfm:
         case api_librefm:
@@ -657,6 +697,7 @@ static void api_build_request_now_playing(struct scrobbler_connection *conn, con
     conn->type = request_now_playing;
     switch (auth->end_point) {
         case api_listenbrainz:
+        case api_sonosphere:
             listenbrainz_api_build_request_now_playing(req, tracks, track_count, auth);
             break;
         case api_lastfm:
@@ -677,6 +718,7 @@ static void api_build_request_scrobble(struct scrobbler_connection *conn, const 
     conn->type = request_scrobble;
     switch (auth->end_point) {
         case api_listenbrainz:
+        case api_sonosphere:
             listenbrainz_api_build_request_scrobble(req, tracks, track_count, auth);
             break;
         case api_lastfm:
@@ -816,6 +858,7 @@ static bool json_document_is_error(const char *buffer, const size_t length, enum
             return audioscrobbler_json_document_is_error(buffer, length);
             break;
         case api_listenbrainz:
+        case api_sonosphere:
             return listenbrainz_json_document_is_error(buffer, length);
             break;
         case api_unknown:
@@ -833,6 +876,7 @@ static void api_response_get_token_json(const char *buffer, const size_t length,
             audioscrobbler_api_response_get_token_json(buffer, length, credentials);
             break;
         case api_listenbrainz:
+        case api_sonosphere:
         case api_unknown:
         default:
             break;
@@ -847,6 +891,7 @@ static void api_response_get_session_key_json(const char *buffer, const size_t l
             audioscrobbler_api_response_get_session_key_json(buffer, length, credentials);
             break;
         case api_listenbrainz:
+        case api_sonosphere:
         case api_unknown:
         default:
             break;
