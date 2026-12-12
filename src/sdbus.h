@@ -584,7 +584,7 @@ static void print_mpris_properties(struct mpris_properties *properties, enum log
         _log(level, "     metadata::album_artist: %s", temp);
     }
     if (whats_loaded & mpris_load_metadata_artist && strlen(properties->metadata.artist[0]) > 0) {
-        array_log_with_label(temp, properties->metadata.artist, cnt); 
+        array_log_with_label(temp, properties->metadata.artist, cnt);
         _log(level, "     metadata::artist: %s", temp);
     }
     if (whats_loaded & mpris_load_metadata_comment && strlen(properties->metadata.comment[0]) > 0) {
@@ -1005,21 +1005,31 @@ static void dispatch(const int fd, const short ev, void *data)
 
 static void handle_dispatch_status(DBusConnection *conn, const DBusDispatchStatus status, void *data)
 {
+    const char* status_label;
     struct state *s = data;
-    if (status == DBUS_DISPATCH_DATA_REMAINS) {
+
+    switch (status) {
+    case DBUS_DISPATCH_DATA_REMAINS:
+        if (event_pending(&s->events.dispatch, EV_TIMEOUT, NULL)) {
+            return;
+        }
+        status_label = "DATA_REMAINS";
         const struct timeval tv = { .tv_sec = 0, .tv_usec = 300000, };
         event_add(&s->events.dispatch, &tv);
-        _trace2("dbus::new_dispatch_status(%p): %s", (void*)conn, "DATA_REMAINS");
+        break;
+    case DBUS_DISPATCH_COMPLETE:
+        status_label = "COMPLETE";
+        break;
+    case DBUS_DISPATCH_NEED_MEMORY:
+        status_label = "OUT_OF_MEMORY";
+        break;
+    default:
+        return;
     }
-    if (status == DBUS_DISPATCH_COMPLETE) {
-        _trace2("dbus::new_dispatch_status(%p): %s", (void*)conn, "COMPLETE");
-    }
-    if (status == DBUS_DISPATCH_NEED_MEMORY) {
-        _error("dbus::new_dispatch_status(%p): %s", (void*)conn, "OUT_OF_MEMORY");
-    }
+    _trace2("dbus::new_dispatch_status(%p): %s", (void*)conn, status_label);
 }
 
-static void handle_watch(int fd, short events, void *data)
+static void handle_watch(const int fd, const short events, void *data)
 {
     assert(data);
 
