@@ -26,7 +26,7 @@ For **packagers** please see the note at the [bottom](#packaging).
 
 ### CentOS, RHEL
 
-`mpris-scrobbler` is available for CentOS and RHEL 7 or later via the [EPEL repository](https://fedoraproject.org/wiki/EPEL "EPEL: Extra Packages for Enterprise Linux").
+`mpris-scrobbler` is available for CentOS and RHEL 7 or later via the [EPEL repository](https://fedoraproject.org/wiki/EPEL "EPEL: Extra Packages for Enterprise Linux") (but only to EPEL9).
 Run the following commands to install it:
 
 ```sh
@@ -43,33 +43,9 @@ Run the following command to install it:
 $ sudo dnf install mpris-scrobbler
 ```
 
-### Mageia, openSUSE
+### Archlinux (and other distributions that use the AUR)
 
-`mpris-scrobbler` is available for Mageia, openSUSE, and other RPM distributions via the [COPR repository](https://copr.fedorainfracloud.org/coprs/jflory7/mpris-scrobbler/).
-First, install the correct repository for your operating system from COPR.
-Then, install the `mpris-scrobbler` package with your package manager of choice.
-
-### Ubuntu
-
-Install the dependencies:
-
-#### Ubuntu 18.04
-
-```sh
-sudo apt install libevent-2.1-6 libevent-dev libdbus-1-dev dbus dbus-user-session \
-libcurl4 libcurl4-openssl-dev libjson-c-dev libjson-c3 meson
-```
-
-#### Ubuntu 20.04
-
-```sh
-sudo apt install libevent-2.1-7 libevent-dev libdbus-1-dev dbus dbus-user-session \
-libcurl4 libcurl4-openssl-dev libjson-c-dev libjson-c-dev meson m4 scdoc
-```
-
-D-bus will need to be restarted:
-
-    $ systemctl --user restart dbus.service
+For Archlinux there is a distribution unofficial, but project official package (meaning it's maintained by us) in the [AUR](https://aur.archlinux.org/packages/mpris-scrobbler).
 
 ### Compile from source
 
@@ -84,9 +60,9 @@ By default the prefix for the installation is `/usr`.
 
 ## Usage
 
-The scrobbler is comprised of two binaries: the daemon and the signon helper.
+The scrobbler is comprised of two binaries: the **daemon** and the **signon helper**.
 
-The daemon is meant run as a user systemd service which listens for any signals coming from your MPRIS enabled media player. To have it start at login, please execute the following command:
+The daemon is meant run as a systemd user service which listens for any signals coming from your MPRIS enabled media player. To have it start at login, please execute the following command:
 
     $ systemctl --user enable --now mpris-scrobbler.service
 
