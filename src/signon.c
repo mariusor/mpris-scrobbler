@@ -35,9 +35,10 @@
 "Services:\n" \
 "\t" ARG_LASTFM "\t\tlast.fm\n" \
 "\t" ARG_LIBREFM "\t\tlibre.fm\n" \
-"\t" ARG_LISTENBRAINZ "\tlistenbrainz.org\n\n" \
+"\t" ARG_LISTENBRAINZ "\tlistenbrainz.org\n" \
+"\t" ARG_SONOSPHERE "\tsonosphere.fm\n\n" \
 HELP_OPTIONS \
-"\t" ARG_URL_LONG "\tConnect to a custom URL.\n\t\t\t\tValid only for libre.fm and listenbrainz.org \n" \
+"\t" ARG_URL_LONG "\tConnect to a custom URL.\n\t\t\t\tValid only for libre.fm, listenbrainz.org and sonosphere.fm \n" \
 "\t" ARG_URL "\n" \
 ""
 
@@ -262,10 +263,16 @@ int main (const int argc, char *argv[])
     if (NULL == creds) {
         creds = api_credentials_new();
         creds->end_point = arguments.service;
-        const char *key = api_get_application_key(creds->end_point);
-        memcpy((char*)creds->api_key, key, min(MAX_SECRET_LENGTH, strlen(key)));
-        const char *secret = api_get_application_secret(creds->end_point);
-        memcpy((char*)creds->secret, secret, min(MAX_SECRET_LENGTH, strlen(secret)));
+        if (!api_uses_token_authentication(creds->end_point)) {
+            const char *key = api_get_application_key(creds->end_point);
+            if (NULL != key) {
+                memcpy((char*)creds->api_key, key, min(MAX_SECRET_LENGTH, strlen(key)));
+            }
+            const char *secret = api_get_application_secret(creds->end_point);
+            if (NULL != secret) {
+                memcpy((char*)creds->secret, secret, min(MAX_SECRET_LENGTH, strlen(secret)));
+            }
+        }
     }
     if (arguments.has_url) {
         if (strlen(arguments.url) > 0) {
@@ -285,14 +292,14 @@ int main (const int argc, char *argv[])
     if (arguments.get_token) {
         _info("signon::getting_token: %s", get_api_type_label(arguments.service));
 
-        if (creds->end_point == api_listenbrainz) {
+        if (api_uses_token_authentication(creds->end_point)) {
             success = set_token(creds);
         } else {
             success = get_token(creds);
         }
     }
     if (arguments.get_session) {
-        if (creds->end_point == api_listenbrainz) {
+        if (api_uses_token_authentication(creds->end_point)) {
             _warn("signon::getting_session_key: skipping for %s", get_api_type_label(arguments.service));
         } else {
             _info("signon::getting_session_key: %s", get_api_type_label(arguments.service));
@@ -310,7 +317,7 @@ int main (const int argc, char *argv[])
     if (success) {
         if (write_credentials_file(&config) == 0) {
             if (
-                (arguments.get_token && arguments.service == api_listenbrainz) ||
+                (arguments.get_token && api_uses_token_authentication(arguments.service)) ||
                 arguments.get_session ||
                 arguments.disable || arguments.enable
             ) {

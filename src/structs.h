@@ -23,6 +23,7 @@
 #define ARG_LASTFM          "lastfm"
 #define ARG_LIBREFM         "librefm"
 #define ARG_LISTENBRAINZ    "listenbrainz"
+#define ARG_SONOSPHERE      "sonosphere"
 
 #define ARG_COMMAND_RELOAD      "reload"
 #define ARG_COMMAND_TOKEN       "token"
@@ -45,7 +46,7 @@
 
 #define MAX_PROPERTY_LENGTH           384 // bytes
 
-#define MAX_API_COUNT                   3
+#define MAX_API_COUNT                   4
 
 #define MAX_NOW_PLAYING_EVENTS         20
 
@@ -66,6 +67,7 @@ enum api_type {
     api_lastfm,
     api_librefm,
     api_listenbrainz,
+    api_sonosphere,
 };
 
 #define MAX_SECRET_LENGTH 128

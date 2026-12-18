@@ -28,6 +28,9 @@ It can interact with any media-player that conforms to the *MPRIS D-Bus Interfac
 	*last.fm*
 		The evolution of the closed audioscrobbler.com service under the CBS umbrella.
 
+	*sonosphere.fm*
+		Music scrobbling service exposing Last.fm and ListenBrainz compatible APIs.
+
 # OPTIONS
 
 *-h*, *--help*

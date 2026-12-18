@@ -176,6 +176,8 @@ static const char *get_api_type_label(const enum api_type end_point)
             return "libre.fm";
         case(api_listenbrainz):
             return "listenbrainz.org";
+        case(api_sonosphere):
+            return "sonosphere.fm";
         case(api_unknown):
         default:
             return "unknown";
@@ -265,6 +267,9 @@ static void parse_command_line(struct parsed_arguments *args, enum binary_type w
                 }
                 if (strncmp(optarg, ARG_LISTENBRAINZ, strlen(ARG_LISTENBRAINZ)) == 0) {
                     args->service = api_listenbrainz;
+                }
+                if (strncmp(optarg, ARG_SONOSPHERE, strlen(ARG_SONOSPHERE)) == 0) {
+                    args->service = api_sonosphere;
                 }
                 if (strncmp(optarg, ARG_COMMAND_TOKEN, strlen(ARG_COMMAND_TOKEN)) == 0) {
                     args->get_token = true;

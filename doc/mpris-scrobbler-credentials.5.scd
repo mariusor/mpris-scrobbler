@@ -44,6 +44,10 @@ The recognized service labels are:
 *lastfm*
 	Used to store configuration settings related to the proprietary *last.fm* platform.
 
+*sonosphere*
+	Used to store configuration settings related to the *sonosphere.fm* platform.
+	The token is a ListenBrainz token created from Sonosphere's applications page.
+
 # OPTIONS
 
 _enabled=_
@@ -61,7 +65,7 @@ _session=_
 
 _url=_
 	String value containing the _custom_ URL for the current service's end-point. The only services  
-	that support this option are *libre.fm* and *listenbrainz.org*.
+	that support this option are *libre.fm*, *listenbrainz.org* and *sonosphere.fm*.
 
 # EXAMPLE
 
@@ -75,6 +79,10 @@ session = <oauth-session-value>
 [listenbrainz]
 enabled = true
 token = <listenbrainz-auth-token>
+
+[sonosphere]
+enabled = true
+token = <sonosphere-listenbrainz-token>
 ```
 
 # FILES
